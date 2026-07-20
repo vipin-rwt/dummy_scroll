@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Drift from '../components/drift/Drift.tsx'
+---
+
+<Layout
+  title="The Drift — dummysocial"
+  description="An endless feed of calming scenes. Same scroll, opposite effect."
+  noindex={true}
+>
+  <Drift client:only="react" />
+</Layout>

@@ -1,0 +1,113 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+const features = [
+  {
+    emoji: '🍦',
+    title: 'Scroll guilt-free',
+    body: 'An endless feed of fake, harmless content. No real people, no ads, no FOMO — nothing to feel bad about later.',
+    href: '/app',
+  },
+  {
+    emoji: '🎭',
+    title: 'Pick your poison',
+    body: 'Miss the app you can’t quit? Switch skins — an Instagram, Twitter, or Facebook look-alike, all completely fake.',
+    href: '/app',
+  },
+  {
+    emoji: '🧘',
+    title: 'Calm mode: The Drift',
+    body: 'A TikTok-style feed, but every swipe is a calming scene and a breath — the doomscroll, reversed.',
+    href: '/drift',
+  },
+  {
+    emoji: '🪞',
+    title: 'The mirror',
+    body: 'No shame, just facts. See how much you scrolled — and watch it drop, week after week.',
+    href: null,
+  },
+]
+---
+
+<Layout>
+  <div class="min-h-full bg-[#0b0b0f] text-[#f2f2f5]">
+    <!-- Nav -->
+    <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
+      <span
+        class="bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-2xl font-bold text-transparent"
+        style="font-family: Georgia, serif;"
+      >
+        dummysocial
+      </span>
+      <a
+        href="/app"
+        class="rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition hover:opacity-90"
+      >
+        Open App
+      </a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="mx-auto max-w-3xl px-6 pt-16 pb-20 text-center sm:pt-24">
+      <span
+        class="inline-block rounded-full border border-white/15 px-3 py-1 text-xs uppercase tracking-wide text-white/50"
+      >
+        100% fake · 0% doomscroll
+      </span>
+      <h1 class="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
+        The only social app
+        <span class="bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent">
+          rooting for you to use it less.
+        </span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-white/60">
+        Same infinite scroll, same little dopamine hits — but every post is fake
+        and harmless. dummysocial gives your thumb what it wants, then quietly
+        hands you back your time.
+      </p>
+      <div class="mt-10 flex items-center justify-center gap-4">
+        <a
+          href="/app"
+          class="rounded-full bg-gradient-to-r from-pink-500 to-violet-500 px-7 py-3 text-base font-semibold text-white shadow-lg transition hover:opacity-90"
+        >
+          Start scrolling →
+        </a>
+        <a href="#how" class="text-base font-medium text-white/60 hover:text-white">
+          How it works
+        </a>
+      </div>
+    </header>
+
+    <!-- Features -->
+    <section id="how" class="mx-auto max-w-5xl px-6 pb-24">
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          features.map((f) => {
+            const Tag = f.href ? 'a' : 'div'
+            return (
+              <Tag
+                href={f.href ?? undefined}
+                class:list={[
+                  'block rounded-2xl border border-white/8 bg-white/[0.03] p-6',
+                  f.href && 'transition hover:border-white/20 hover:bg-white/[0.06]',
+                ]}
+              >
+                <div class="text-3xl">{f.emoji}</div>
+                <h3 class="mt-4 text-lg font-semibold">
+                  {f.title}
+                  {f.href && <span class="ml-1 text-white/40">→</span>}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-white/55">{f.body}</p>
+              </Tag>
+            )
+          })
+        }
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/8 py-10 text-center text-sm text-white/40">
+      <p>dummysocial — a healthier way to waste time.</p>
+    </footer>
+  </div>
+</Layout>

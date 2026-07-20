@@ -1,0 +1,11 @@
+{
+  "name": "dummysocial",
+  "short_name": "dummysocial",
+  "description": "An endless, harmless feed for people who just want to scroll.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0f",
+  "theme_color": "#0b0b0f",
+  "icons": []
+}

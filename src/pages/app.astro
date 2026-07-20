@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro'
+import App from '../App.tsx'
+---
+
+<Layout
+  title="dummysocial"
+  description="Your endless, harmless feed."
+  noindex={true}
+>
+  <!--
+    client:only="react" tells Astro NOT to pre-render this for Google —
+    just hand it to the browser and let React run it live, exactly like
+    the original SPA. The feed behaves identically to before.
+  -->
+  <App client:only="react" />
+</Layout>
